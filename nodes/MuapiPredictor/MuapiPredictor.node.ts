@@ -242,7 +242,7 @@ function buildPayload(
         aspect_ratio: get('clip_aspect_ratio'),
       };
     }
-    if (model === 'lipsync') {
+    if (model === 'lipsync' || model.startsWith('lipsync-') || model === 'omnihuman-2-0') {
       return {
         video_url: get('lipsync_video_url'),
         audio_url: get('lipsync_audio_url'),
@@ -266,7 +266,7 @@ function buildPayload(
       }
       return p;
     }
-    if (['elevenlabs-v4', 'fish-s2-1-pro', 'lyria-3-pro', 'lyria-3', 'lyria-2'].includes(model)) {
+    if (['elevenlabs-v4', 'fish-s2-1-pro', 'lyria-3-pro', 'lyria-3', 'lyria-2', 'suno-speech'].includes(model)) {
       const p: Record<string, unknown> = { prompt: get('audio_prompt') };
       if (model === 'elevenlabs-v4') p.voice_id = get('audio_voice_eleven');
       if (model === 'fish-s2-1-pro') p.voice_id = get('audio_voice_fish');
@@ -322,27 +322,30 @@ const T2V_ASPECT_MODELS = [
   'kling-master-t2v', 'kling-v2.5-pro-t2v', 'kling-v2.6-pro-t2v',
   'kling-v3-pro-t2v', 'kling-v3-std-t2v', 'kling-v3-4k-t2v',
   'kling-v3-omni-pro-t2v', 'kling-v3-omni-std-t2v', 'kling-v3-omni-4k-t2v',
-  'kling-o1-t2v',
+  'kling-o1-t2v', 'kling-4.0-t2v', 'kling-4.0-flash-t2v',
   // Seedance
   'seedance-pro-t2v', 'seedance-pro-t2v-fast', 'seedance-lite-t2v',
   'seedance-v1.5-pro-t2v', 'seedance-v1.5-pro-t2v-fast',
   'seedance-v2.0-t2v',
   'seedance-2-t2v', 'seedance-2-t2v-fast',
   'seedance-2-vip-t2v', 'seedance-2-vip-t2v-fast',
+  'seedance-2.5-flash-t2v', 'seedance-2.5-flash-spicy-t2v', 'seedance-2.5-flash-intl-t2v',
   // Sora
   'sora', 'sora-2-t2v', 'sora-2-pro-t2v', 'sora-2-std-t2v', 'sora-2-storyboard',
   // Hunyuan / Runway
   'hunyuan-t2v', 'hunyuan-fast-t2v', 'runway-t2v',
   // Pixverse / Vidu
-  'pixverse-v4.5-t2v', 'pixverse-v5-t2v', 'pixverse-v5.5-t2v', 'pixverse-v6-t2v',
+  'pixverse-v4.5-t2v', 'pixverse-v5-t2v', 'pixverse-v5.5-t2v', 'pixverse-v6-t2v', 'pixverse-v6-max-t2v',
   'vidu-v2.0-t2v', 'vidu-q2-pro-t2v', 'vidu-q2-turbo-t2v',
   'vidu-q3-pro-t2v', 'vidu-q3-turbo-t2v',
   // MiniMax / LTX
   'minimax-hailuo-02-std-t2v', 'minimax-hailuo-02-pro-t2v',
   'minimax-hailuo-2.3-pro-t2v', 'minimax-hailuo-2.3-std-t2v',
+  'minimax-h3-spicy-t2v', 'minimax-h3-max-spicy-t2v', 'minimax-h3-max-turbo-spicy-t2v',
   'ltx-2-pro-t2v', 'ltx-2-fast-t2v', 'ltx-2-19b-t2v', 'ltx-2.3-t2v', 'ltx-2.5-fast-t2v', 'ltx-2.5-pro-t2v',
   // Other
-  'ovi-t2v', 'grok-t2v',
+  'ovi-t2v', 'grok-t2v', 'grok-imagine-video-1-5-t2v', 'grok-imagine-video-1-5-lite-t2v',
+  'gemini-omni-flash-1-2-t2v',
   'happy-horse-1080-t2v', 'happy-horse-720-t2v',
 ];
 
@@ -351,22 +354,27 @@ const I2V_BASIC_MODELS = [
   // Veo
   'veo3-i2v', 'veo3-fast-i2v', 'veo3.1-i2v', 'veo3.1-fast-i2v',
   'veo3.1-ref', 'veo3.1-lite-i2v',
+  'gemini-omni-flash-1-2-i2v',
   // Runway / Hunyuan / Midjourney / Leonardo / OVI / Grok
   'runway-i2v', 'runway-act-two-i2v',
   'midjourney-v7-i2v', 'hunyuan-i2v',
   'leonardo-motion', 'ovi-i2v', 'grok-i2v',
+  'grok-imagine-video-1-5-i2v',
   // Kling i2v (uses image_url)
   'kling-v2.1-std-i2v', 'kling-v2.1-pro-i2v', 'kling-v2.1-master-i2v',
   'kling-v2.5-pro-i2v', 'kling-v2.5-std-i2v', 'kling-v2.6-pro-i2v',
   'kling-v3-pro-i2v', 'kling-v3-std-i2v',
   'kling-o1-i2v', 'kling-o1-std-i2v', 'kling-o1-ref',
+  'kling-4.0-keyframe',
   // Seedance v2 single-image variants
   'seedance-v2.0-i2v',
   'seedance-2.0-new-omni', 'seedance-2.0-new-first-last',
+  'seedance-2.5-flash-i2v', 'seedance-2.5-flash-spicy-i2v', 'seedance-2.5-flash-intl-i2v',
   // MiniMax / Hailuo
   'minimax-hailuo-02-std-i2v', 'minimax-hailuo-02-pro-i2v',
   'minimax-hailuo-2.3-pro-i2v', 'minimax-hailuo-2.3-std-i2v',
   'minimax-hailuo-2.3-fast',
+  'minimax-h3-max-spicy-i2v',
   // LTX
   'ltx-2-pro-i2v', 'ltx-2-fast-i2v', 'ltx-2-19b-i2v', 'ltx-2.3-i2v', 'ltx-2.5-fast-i2v', 'ltx-2.5-pro-i2v',
   // InfiniteTalk / Effects
@@ -378,15 +386,20 @@ const I2V_BASIC_MODELS = [
 // I2V models that take images_list (array of URLs)
 const I2V_LIST_MODELS = [
   'veo4-i2v',
+  'gemini-omni-flash-1-2-ref',
   'sora-2-i2v', 'sora-2-pro-i2v', 'sora-2-std-i2v',
   'kling-v3-4k-i2v', 'kling-v3-omni-pro-i2v',
   'kling-v3-omni-std-i2v', 'kling-v3-omni-4k-i2v',
+  'kling-4.0-ref',
   // Seedance 2
   'seedance-2-i2v', 'seedance-2-i2v-fast', 'seedance-2-first-last-frame',
   'seedance-2-vip-i2v',
+  'seedance-2.5-flash-flf', 'seedance-2.5-flash-ref',
   // Pixverse
   'pixverse-v4.5-i2v', 'pixverse-v5-i2v', 'pixverse-v5.5-i2v',
-  'pixverse-v6-i2v', 'pixverse-v6-transition',
+  'pixverse-v6-i2v', 'pixverse-v6-transition', 'pixverse-v6-max-i2v',
+  // MiniMax H3
+  'minimax-h3-spicy-i2v',
   // Vidu
   'vidu-v2.0-i2v', 'vidu-q1-ref', 'vidu-q2-pro-i2v', 'vidu-q2-turbo-i2v',
   'vidu-q2-ref', 'vidu-q2-start-end', 'vidu-q3-pro-i2v', 'vidu-q3-turbo-i2v',
@@ -412,6 +425,8 @@ const KONTEXT_I2I_MODELS = [
   'flux-2-klein-4b-edit', 'flux-2-klein-9b-edit',
   // Seedream edits
   'seedream-edit-v4', 'seedream-edit-v4.5', 'seedream-5-edit',
+  'seedream-5.5-edit', 'seedream-5.5-layer',
+  'minimax-h3-image-edit', 'minimax-h3-image-highspeed-edit',
   // Qwen edits
   'qwen-edit', 'qwen-edit-2511', 'qwen-edit-plus', 'qwen-edit-plus-lora',
   'qwen-2.0-edit', 'qwen-2.0-pro-edit',
@@ -1226,7 +1241,11 @@ export class MuapiPredictor implements INodeType {
         type: 'string',
         default: '',
         required: true,
-        displayOptions: showWhen('videoEdit', ['lipsync']),
+        displayOptions: showWhen('videoEdit', [
+          'lipsync', 'lipsync-latentsync', 'lipsync-creatify', 'lipsync-veed',
+          'lipsync-ltx-2', 'lipsync-ltx-2.3', 'lipsync-kling-v1', 'lipsync-kling-v2',
+          'lipsync-wan2.2', 'omnihuman-2-0',
+        ]),
       },
       {
         displayName: 'Audio URL',
@@ -1234,7 +1253,11 @@ export class MuapiPredictor implements INodeType {
         type: 'string',
         default: '',
         required: true,
-        displayOptions: showWhen('videoEdit', ['lipsync']),
+        displayOptions: showWhen('videoEdit', [
+          'lipsync', 'lipsync-latentsync', 'lipsync-creatify', 'lipsync-veed',
+          'lipsync-ltx-2', 'lipsync-ltx-2.3', 'lipsync-kling-v1', 'lipsync-kling-v2',
+          'lipsync-wan2.2', 'omnihuman-2-0',
+        ]),
       },
 
       // ══════════════════════════════════════════════════════════════════════
@@ -1311,7 +1334,7 @@ export class MuapiPredictor implements INodeType {
         default: '',
         required: true,
         description: 'Text description of the audio to generate (or the text to speak for text-to-speech models, or the music description for Lyria)',
-        displayOptions: showWhen('audio', ['mmaudio-t2a', 'mmaudio-v2v', 'elevenlabs-v4', 'fish-s2-1-pro', 'lyria-3-pro', 'lyria-3', 'lyria-2']),
+        displayOptions: showWhen('audio', ['mmaudio-t2a', 'mmaudio-v2v', 'elevenlabs-v4', 'fish-s2-1-pro', 'lyria-3-pro', 'lyria-3', 'lyria-2', 'suno-speech']),
       },
       {
         displayName: 'Duration (seconds)',

@@ -167,6 +167,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'seedream-v4', name: 'Seedream V4', endpoint: 'bytedance-seedream-v4', description: 'ByteDance Seedream V4' },
     { value: 'seedream-v4.5', name: 'Seedream V4.5', endpoint: 'bytedance-seedream-v4.5', description: 'ByteDance Seedream V4.5' },
     { value: 'seedream-5', name: 'Seedream 5.0', endpoint: 'seedream-5.0', description: 'Seedream 5.0' },
+    { value: 'seedream-5.5', name: 'Seedream 5.5', endpoint: 'seedream-5.5', description: 'ByteDance Seedream 5.5 text-to-image' },
     // Wan
     { value: 'wan2.1-t2i', name: 'Wan 2.1 (T2I)', endpoint: 'wan2.1-text-to-image', description: 'Wan 2.1 text-to-image' },
     { value: 'wan2.5-t2i', name: 'Wan 2.5 (T2I)', endpoint: 'wan2.5-text-to-image', description: 'Wan 2.5 text-to-image' },
@@ -202,6 +203,9 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     // Grok
     { value: 'grok', name: 'Grok Imagine', endpoint: 'grok-imagine-text-to-image', description: 'xAI Grok Imagine text-to-image' },
     { value: 'grok-quality', name: 'Grok Imagine Quality', endpoint: 'grok-imagine-text-to-image-quality', description: 'xAI Grok Imagine — quality preset' },
+    // MiniMax H3 Image
+    { value: 'minimax-h3-image-t2i', name: 'MiniMax H3 Image (T2I)', endpoint: 'minimax-h3-image-text-to-image', description: 'MiniMax H3 Image text-to-image' },
+    { value: 'minimax-h3-image-highspeed-t2i', name: 'MiniMax H3 Image Highspeed (T2I)', endpoint: 'minimax-h3-image-highspeed-text-to-image', description: 'MiniMax H3 Image Highspeed text-to-image' },
     // Other base models
     { value: 'chroma', name: 'Chroma', endpoint: 'chroma-image', description: 'Chroma image' },
     { value: 'sdxl', name: 'SDXL', endpoint: 'sdxl-image', description: 'SDXL image' },
@@ -233,6 +237,10 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'seedream-edit-v4', name: 'Seedream V4 Edit', endpoint: 'bytedance-seedream-edit-v4', description: 'ByteDance Seedream V4 edit' },
     { value: 'seedream-edit-v4.5', name: 'Seedream V4.5 Edit', endpoint: 'bytedance-seedream-v4.5-edit', description: 'ByteDance Seedream V4.5 edit' },
     { value: 'seedream-5-edit', name: 'Seedream 5.0 Edit', endpoint: 'seedream-5.0-edit', description: 'Seedream 5.0 edit' },
+    { value: 'seedream-5.5-edit', name: 'Seedream 5.5 Edit', endpoint: 'seedream-5.5-edit', description: 'ByteDance Seedream 5.5 edit' },
+    { value: 'seedream-5.5-layer', name: 'Seedream 5.5 Layer', endpoint: 'seedream-5.5-layer', description: 'ByteDance Seedream 5.5 layer generation' },
+    { value: 'minimax-h3-image-edit', name: 'MiniMax H3 Image Edit', endpoint: 'minimax-h3-image-edit', description: 'MiniMax H3 Image edit' },
+    { value: 'minimax-h3-image-highspeed-edit', name: 'MiniMax H3 Image Highspeed Edit', endpoint: 'minimax-h3-image-highspeed-edit', description: 'MiniMax H3 Image Highspeed edit' },
     // Midjourney
     { value: 'midjourney-v7-i2i', name: 'Midjourney V7 (I2I)', endpoint: 'midjourney-v7-image-to-image', description: 'Midjourney V7 image-to-image' },
     { value: 'midjourney-v7-style', name: 'Midjourney V7 Style Reference', endpoint: 'midjourney-v7-style-reference', description: 'Midjourney V7 style reference' },
@@ -284,6 +292,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'veo3.1-4k', name: 'Veo 3.1 4K', endpoint: 'veo3.1-4k-video', description: 'Google Veo 3.1 4K' },
     { value: 'veo3.1-lite', name: 'Veo 3.1 Lite', endpoint: 'veo3.1-lite-text-to-video', description: 'Google Veo 3.1 Lite' },
     { value: 'veo4', name: 'Veo 4', endpoint: 'veo-4-text-to-video', description: 'Google Veo 4 text-to-video' },
+    { value: 'gemini-omni-flash-1-2-t2v', name: 'Gemini Omni Flash 1.2 (T2V)', endpoint: 'gemini-omni-flash-1-2-text-to-video', description: 'Google Gemini Omni Flash 1.2 text-to-video' },
     // Kling
     { value: 'kling-master-t2v', name: 'Kling V2.1 Master', endpoint: 'kling-v2.1-master-t2v', description: 'Kling V2.1 Master text-to-video' },
     { value: 'kling-v2.5-pro-t2v', name: 'Kling V2.5 Pro', endpoint: 'kling-v2.5-turbo-pro-t2v', description: 'Kling V2.5 Turbo Pro' },
@@ -295,6 +304,8 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'kling-v3-omni-std-t2v', name: 'Kling V3 Omni Standard', endpoint: 'kling-v3.0-omni-standard-text-to-video', description: 'Kling V3 Omni Standard' },
     { value: 'kling-v3-omni-4k-t2v', name: 'Kling V3 Omni 4K', endpoint: 'kling-v3.0-omni-4k-text-to-video', description: 'Kling V3 Omni 4K' },
     { value: 'kling-o1-t2v', name: 'Kling o1', endpoint: 'kling-o1-text-to-video', description: 'Kling o1 text-to-video' },
+    { value: 'kling-4.0-t2v', name: 'Kling 4.0 (T2V)', endpoint: 'kling-4.0-text-to-video', description: 'Kling 4.0 text-to-video' },
+    { value: 'kling-4.0-flash-t2v', name: 'Kling 4.0 Flash (T2V)', endpoint: 'kling-4.0-flash-text-to-video', description: 'Kling 4.0 Flash text-to-video' },
     // Wan
     { value: 'wan2.1-t2v', name: 'Wan 2.1 (T2V)', endpoint: 'wan2.1-text-to-video', description: 'Wan 2.1 text-to-video' },
     { value: 'wan2.2-t2v', name: 'Wan 2.2 (T2V)', endpoint: 'wan2.2-text-to-video', description: 'Wan 2.2 text-to-video' },
@@ -314,6 +325,10 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'seedance-2-t2v-fast', name: 'Seedance 2 Fast (T2V)', endpoint: 'seedance-2-text-to-video-fast', description: 'Seedance 2 Fast' },
     { value: 'seedance-2-vip-t2v', name: 'Seedance 2 VIP (T2V)', endpoint: 'seedance-2-vip-text-to-video', description: 'Seedance 2 VIP' },
     { value: 'seedance-2-vip-t2v-fast', name: 'Seedance 2 VIP Fast (T2V)', endpoint: 'seedance-2-vip-text-to-video-fast', description: 'Seedance 2 VIP Fast' },
+    // Seedance 2.5 Flash
+    { value: 'seedance-2.5-flash-t2v', name: 'Seedance 2.5 Flash (T2V)', endpoint: 'seedance-2.5-flash-text-to-video', description: 'Seedance 2.5 Flash text-to-video' },
+    { value: 'seedance-2.5-flash-spicy-t2v', name: 'Seedance 2.5 Flash Spicy (T2V)', endpoint: 'seedance-2.5-flash-spicy-text-to-video', description: 'Seedance 2.5 Flash Spicy text-to-video' },
+    { value: 'seedance-2.5-flash-intl-t2v', name: 'Seedance 2.5 Flash Intl (T2V)', endpoint: 'seedance-2.5-flash-intl-text-to-video', description: 'Seedance 2.5 Flash Intl text-to-video' },
     // OpenAI Sora
     { value: 'sora', name: 'OpenAI Sora', endpoint: 'openai-sora', description: 'OpenAI Sora text-to-video' },
     { value: 'sora-2-t2v', name: 'OpenAI Sora 2', endpoint: 'openai-sora-2-text-to-video', description: 'OpenAI Sora 2 text-to-video' },
@@ -329,6 +344,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'pixverse-v5-t2v', name: 'PixVerse V5', endpoint: 'pixverse-v5-t2v', description: 'PixVerse V5 text-to-video' },
     { value: 'pixverse-v5.5-t2v', name: 'PixVerse V5.5', endpoint: 'pixverse-v5.5-t2v', description: 'PixVerse V5.5 text-to-video' },
     { value: 'pixverse-v6-t2v', name: 'PixVerse V6', endpoint: 'pixverse-v6-t2v', description: 'PixVerse V6 text-to-video' },
+    { value: 'pixverse-v6-max-t2v', name: 'PixVerse V6 Max (T2V)', endpoint: 'pixverse-v6-max-text-to-video', description: 'PixVerse V6 Max text-to-video' },
     { value: 'vidu-v2.0-t2v', name: 'Vidu V2.0', endpoint: 'vidu-v2.0-t2v', description: 'Vidu V2.0 text-to-video' },
     { value: 'vidu-q2-pro-t2v', name: 'Vidu Q2 Pro', endpoint: 'vidu-q2-pro-text-to-video', description: 'Vidu Q2 Pro' },
     { value: 'vidu-q2-turbo-t2v', name: 'Vidu Q2 Turbo', endpoint: 'vidu-q2-turbo-text-to-video', description: 'Vidu Q2 Turbo' },
@@ -339,6 +355,10 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'minimax-hailuo-02-pro-t2v', name: 'MiniMax Hailuo 02 Pro', endpoint: 'minimax-hailuo-02-pro-t2v', description: 'MiniMax Hailuo 02 Pro' },
     { value: 'minimax-hailuo-2.3-pro-t2v', name: 'MiniMax Hailuo 2.3 Pro', endpoint: 'minimax-hailuo-2.3-pro-t2v', description: 'MiniMax Hailuo 2.3 Pro' },
     { value: 'minimax-hailuo-2.3-std-t2v', name: 'MiniMax Hailuo 2.3 Standard', endpoint: 'minimax-hailuo-2.3-standard-t2v', description: 'MiniMax Hailuo 2.3 Standard' },
+    // MiniMax H3
+    { value: 'minimax-h3-spicy-t2v', name: 'MiniMax H3 Spicy (T2V)', endpoint: 'minimax-h3-text-to-video-spicy', description: 'MiniMax H3 text-to-video spicy' },
+    { value: 'minimax-h3-max-spicy-t2v', name: 'MiniMax H3 Max Spicy (T2V)', endpoint: 'minimax-h3-max-spicy-text-to-video', description: 'MiniMax H3 Max Spicy text-to-video' },
+    { value: 'minimax-h3-max-turbo-spicy-t2v', name: 'MiniMax H3 Max Turbo Spicy (T2V)', endpoint: 'minimax-h3-max-turbo-spicy-text-to-video', description: 'MiniMax H3 Max Turbo Spicy text-to-video' },
     // LTX-2
     { value: 'ltx-2-pro-t2v', name: 'LTX-2 Pro', endpoint: 'ltx-2-pro-text-to-video', description: 'Lightricks LTX-2 Pro' },
     { value: 'ltx-2-fast-t2v', name: 'LTX-2 Fast', endpoint: 'ltx-2-fast-text-to-video', description: 'Lightricks LTX-2 Fast' },
@@ -349,6 +369,8 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     // Other
     { value: 'ovi-t2v', name: 'OVI', endpoint: 'ovi-text-to-video', description: 'OVI text-to-video' },
     { value: 'grok-t2v', name: 'Grok Imagine (T2V)', endpoint: 'grok-imagine-text-to-video', description: 'xAI Grok Imagine T2V' },
+    { value: 'grok-imagine-video-1-5-t2v', name: 'Grok Imagine Video 1.5 (T2V)', endpoint: 'grok-imagine-video-1-5-text-to-video', description: 'xAI Grok Imagine Video 1.5 text-to-video' },
+    { value: 'grok-imagine-video-1-5-lite-t2v', name: 'Grok Imagine Video 1.5 Lite (T2V)', endpoint: 'grok-imagine-video-1-5-lite-text-to-video', description: 'xAI Grok Imagine Video 1.5 Lite text-to-video' },
     { value: 'happy-horse-1080-t2v', name: 'Happy Horse 1080p', endpoint: 'happy-horse-1-text-to-video-1080p', description: 'Happy Horse 1 1080p T2V' },
     { value: 'happy-horse-720-t2v', name: 'Happy Horse 720p', endpoint: 'happy-horse-1-text-to-video-720p', description: 'Happy Horse 1 720p T2V' },
   ],
@@ -363,6 +385,8 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'veo3.1-ref', name: 'Veo 3.1 Reference', endpoint: 'veo3.1-reference-to-video', description: 'Google Veo 3.1 reference-to-video' },
     { value: 'veo3.1-lite-i2v', name: 'Veo 3.1 Lite (I2V)', endpoint: 'veo3.1-lite-image-to-video', description: 'Google Veo 3.1 Lite' },
     { value: 'veo4-i2v', name: 'Veo 4 (I2V)', endpoint: 'veo-4-image-to-video', description: 'Google Veo 4 image-to-video' },
+    { value: 'gemini-omni-flash-1-2-i2v', name: 'Gemini Omni Flash 1.2 (I2V)', endpoint: 'gemini-omni-flash-1-2-image-to-video', description: 'Google Gemini Omni Flash 1.2 image-to-video' },
+    { value: 'gemini-omni-flash-1-2-ref', name: 'Gemini Omni Flash 1.2 Reference', endpoint: 'gemini-omni-flash-1-2-reference-to-video', description: 'Google Gemini Omni Flash 1.2 reference-to-video' },
     // Kling
     { value: 'kling-v2.1-std-i2v', name: 'Kling V2.1 Standard', endpoint: 'kling-v2.1-standard-i2v', description: 'Kling V2.1 Standard I2V' },
     { value: 'kling-v2.1-pro-i2v', name: 'Kling V2.1 Pro', endpoint: 'kling-v2.1-pro-i2v', description: 'Kling V2.1 Pro I2V' },
@@ -379,6 +403,8 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'kling-o1-i2v', name: 'Kling o1 (I2V)', endpoint: 'kling-o1-image-to-video', description: 'Kling o1 I2V' },
     { value: 'kling-o1-std-i2v', name: 'Kling o1 Standard (I2V)', endpoint: 'kling-o1-standard-image-to-video', description: 'Kling o1 Standard I2V' },
     { value: 'kling-o1-ref', name: 'Kling o1 Reference', endpoint: 'kling-o1-reference-to-video', description: 'Kling o1 reference-to-video' },
+    { value: 'kling-4.0-ref', name: 'Kling 4.0 Reference', endpoint: 'kling-4.0-reference-to-video', description: 'Kling 4.0 reference-to-video' },
+    { value: 'kling-4.0-keyframe', name: 'Kling 4.0 Keyframe', endpoint: 'kling-4.0-keyframe-to-video', description: 'Kling 4.0 keyframe-to-video' },
     // Wan
     { value: 'wan2.1-i2v', name: 'Wan 2.1 (I2V)', endpoint: 'wan2.1-image-to-video', description: 'Wan 2.1 image-to-video' },
     { value: 'wan2.1-ref', name: 'Wan 2.1 Reference', endpoint: 'wan2.1-reference-video', description: 'Wan 2.1 reference video' },
@@ -405,6 +431,12 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'seedance-2-i2v-fast', name: 'Seedance 2 Fast (I2V)', endpoint: 'seedance-2-image-to-video-fast', description: 'Seedance 2 Fast I2V' },
     { value: 'seedance-2-first-last-frame', name: 'Seedance 2 First & Last Frame', endpoint: 'seedance-2-first-last-frame', description: 'Seedance 2 first/last frame' },
     { value: 'seedance-2-vip-i2v', name: 'Seedance 2 VIP (I2V)', endpoint: 'seedance-2-vip-image-to-video', description: 'Seedance 2 VIP I2V' },
+    // Seedance 2.5 Flash
+    { value: 'seedance-2.5-flash-i2v', name: 'Seedance 2.5 Flash (I2V)', endpoint: 'seedance-2.5-flash-image-to-video', description: 'Seedance 2.5 Flash image-to-video' },
+    { value: 'seedance-2.5-flash-spicy-i2v', name: 'Seedance 2.5 Flash Spicy (I2V)', endpoint: 'seedance-2.5-flash-spicy-image-to-video', description: 'Seedance 2.5 Flash Spicy image-to-video' },
+    { value: 'seedance-2.5-flash-intl-i2v', name: 'Seedance 2.5 Flash Intl (I2V)', endpoint: 'seedance-2.5-flash-intl-image-to-video', description: 'Seedance 2.5 Flash Intl image-to-video' },
+    { value: 'seedance-2.5-flash-flf', name: 'Seedance 2.5 Flash First & Last', endpoint: 'seedance-2.5-flash-first-last-frame', description: 'Seedance 2.5 Flash first/last frame' },
+    { value: 'seedance-2.5-flash-ref', name: 'Seedance 2.5 Flash Reference', endpoint: 'seedance-2.5-flash-reference-to-video', description: 'Seedance 2.5 Flash reference-to-video' },
     // OpenAI Sora
     { value: 'sora-2-i2v', name: 'OpenAI Sora 2 (I2V)', endpoint: 'openai-sora-2-image-to-video', description: 'OpenAI Sora 2 image-to-video' },
     { value: 'sora-2-pro-i2v', name: 'OpenAI Sora 2 Pro (I2V)', endpoint: 'openai-sora-2-pro-image-to-video', description: 'OpenAI Sora 2 Pro I2V' },
@@ -415,6 +447,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'pixverse-v5.5-i2v', name: 'PixVerse V5.5 (I2V)', endpoint: 'pixverse-v5.5-i2v', description: 'PixVerse V5.5 I2V' },
     { value: 'pixverse-v6-i2v', name: 'PixVerse V6 (I2V)', endpoint: 'pixverse-v6-i2v', description: 'PixVerse V6 I2V' },
     { value: 'pixverse-v6-transition', name: 'PixVerse V6 Transition', endpoint: 'pixverse-v6-transition', description: 'PixVerse V6 transition' },
+    { value: 'pixverse-v6-max-i2v', name: 'PixVerse V6 Max (I2V)', endpoint: 'pixverse-v6-max-image-to-video', description: 'PixVerse V6 Max image-to-video' },
     { value: 'vidu-v2.0-i2v', name: 'Vidu V2.0 (I2V)', endpoint: 'vidu-v2.0-i2v', description: 'Vidu V2.0 I2V' },
     { value: 'vidu-q1-ref', name: 'Vidu Q1 Reference', endpoint: 'vidu-q1-reference', description: 'Vidu Q1 reference' },
     { value: 'vidu-q2-pro-i2v', name: 'Vidu Q2 Pro (I2V)', endpoint: 'vidu-q2-pro-image-to-video', description: 'Vidu Q2 Pro I2V' },
@@ -436,6 +469,9 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'minimax-hailuo-2.3-pro-i2v', name: 'MiniMax Hailuo 2.3 Pro (I2V)', endpoint: 'minimax-hailuo-2.3-pro-i2v', description: 'MiniMax Hailuo 2.3 Pro I2V' },
     { value: 'minimax-hailuo-2.3-std-i2v', name: 'MiniMax Hailuo 2.3 Standard (I2V)', endpoint: 'minimax-hailuo-2.3-standard-i2v', description: 'MiniMax Hailuo 2.3 Standard I2V' },
     { value: 'minimax-hailuo-2.3-fast', name: 'MiniMax Hailuo 2.3 Fast', endpoint: 'minimax-hailuo-2.3-fast', description: 'MiniMax Hailuo 2.3 Fast' },
+    // MiniMax H3
+    { value: 'minimax-h3-spicy-i2v', name: 'MiniMax H3 Reference Spicy', endpoint: 'minimax-h3-reference-to-video-spicy', description: 'MiniMax H3 reference-to-video spicy' },
+    { value: 'minimax-h3-max-spicy-i2v', name: 'MiniMax H3 Max Spicy (I2V)', endpoint: 'minimax-h3-max-spicy-image-to-video', description: 'MiniMax H3 Max Spicy image-to-video' },
     // LTX
     { value: 'ltx-2-pro-i2v', name: 'LTX-2 Pro (I2V)', endpoint: 'ltx-2-pro-image-to-video', description: 'Lightricks LTX-2 Pro I2V' },
     { value: 'ltx-2-fast-i2v', name: 'LTX-2 Fast (I2V)', endpoint: 'ltx-2-fast-image-to-video', description: 'Lightricks LTX-2 Fast I2V' },
@@ -446,6 +482,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     // Other
     { value: 'ovi-i2v', name: 'OVI (I2V)', endpoint: 'ovi-image-to-video', description: 'OVI I2V' },
     { value: 'grok-i2v', name: 'Grok Imagine (I2V)', endpoint: 'grok-imagine-image-to-video', description: 'xAI Grok Imagine I2V' },
+    { value: 'grok-imagine-video-1-5-i2v', name: 'Grok Imagine Video 1.5 (I2V)', endpoint: 'grok-imagine-video-1-5-image-to-video', description: 'xAI Grok Imagine Video 1.5 image-to-video' },
     { value: 'leonardo-motion', name: 'Leonardo Motion 2.0', endpoint: 'leonardoai-motion-2.0', description: 'Leonardo Motion 2.0' },
     { value: 'happy-horse-1080-i2v', name: 'Happy Horse 1080p (I2V)', endpoint: 'happy-horse-1-image-to-video-1080p', description: 'Happy Horse 1 1080p I2V' },
     { value: 'happy-horse-720-i2v', name: 'Happy Horse 720p (I2V)', endpoint: 'happy-horse-1-image-to-video-720p', description: 'Happy Horse 1 720p I2V' },
@@ -492,6 +529,15 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'wan2.2-animate', name: 'Wan 2.2 Animate', endpoint: 'wan2.2-animate', description: 'Wan 2.2 animate' },
     { value: 'wan2.7-edit-video', name: 'Wan 2.7 Edit Video', endpoint: 'wan2.7-video-edit', description: 'Wan 2.7 video edit' },
     { value: 'wan2.7-extend-video', name: 'Wan 2.7 Extend Video', endpoint: 'wan2.7-video-extend', description: 'Wan 2.7 video extend' },
+    // Video Edit & Extend
+    { value: 'seedance-2.5-flash-video-edit', name: 'Seedance 2.5 Flash Video Edit', endpoint: 'seedance-2.5-flash-video-edit', description: 'Seedance 2.5 Flash video edit' },
+    { value: 'seedance-2.5-flash-video-extend', name: 'Seedance 2.5 Flash Video Extend', endpoint: 'seedance-2.5-flash-video-extend', description: 'Seedance 2.5 Flash video extend' },
+    { value: 'seedance-2.5-flash-spicy-video-edit', name: 'Seedance 2.5 Flash Spicy Video Edit', endpoint: 'seedance-2.5-flash-spicy-video-edit', description: 'Seedance 2.5 Flash Spicy video edit' },
+    { value: 'seedance-2.5-flash-spicy-video-extend', name: 'Seedance 2.5 Flash Spicy Video Extend', endpoint: 'seedance-2.5-flash-spicy-video-extend', description: 'Seedance 2.5 Flash Spicy video extend' },
+    { value: 'gemini-omni-flash-1-2-video-edit', name: 'Gemini Omni Flash 1.2 Video Edit', endpoint: 'gemini-omni-flash-1-2-video-edit', description: 'Google Gemini Omni Flash 1.2 video edit' },
+    { value: 'gemini-omni-flash-1-2-extend', name: 'Gemini Omni Flash 1.2 Extend', endpoint: 'gemini-omni-flash-1-2-extend', description: 'Google Gemini Omni Flash 1.2 extend' },
+    { value: 'seedance-2-spicy-motion-control', name: 'Seedance 2 Spicy Motion Control', endpoint: 'seedance-2-spicy-motion-control', description: 'Seedance 2 Spicy motion control' },
+    { value: 'omnihuman-2-0', name: 'OmniHuman 2.0', endpoint: 'omnihuman-2-0', description: 'ByteDance OmniHuman 2.0 avatar and lipsync' },
     { value: 'kling-o1-video-edit', name: 'Kling o1 Video Edit', endpoint: 'kling-o1-video-edit', description: 'Kling o1 video edit' },
     { value: 'kling-v2.6-motion-control', name: 'Kling V2.6 Motion Control', endpoint: 'kling-v2.6-pro-motion-control', description: 'Kling V2.6 Pro motion control' },
     { value: 'kling-v3-motion-control', name: 'Kling V3 Motion Control', endpoint: 'kling-v3.0-pro-motion-control', description: 'Kling V3 Pro motion control' },
@@ -527,6 +573,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'suno-add-vocals', name: 'Suno Add Vocals', endpoint: 'suno-add-vocals', description: 'Suno: add vocals' },
     { value: 'suno-mashup', name: 'Suno Mashup', endpoint: 'suno-generate-mashup', description: 'Suno: generate mashup' },
     { value: 'suno-sounds', name: 'Suno Sounds', endpoint: 'suno-generate-sounds', description: 'Suno: generate sounds' },
+    { value: 'suno-speech', name: 'Suno Speech', endpoint: 'suno-speech', description: 'Suno text-to-speech' },
     { value: 'mmaudio-t2a', name: 'MMAudio Text-to-Audio', endpoint: 'mmaudio-v2/text-to-audio', description: 'Generate audio from text' },
     { value: 'mmaudio-v2v', name: 'MMAudio Video-to-Audio', endpoint: 'mmaudio-v2/video-to-video', description: 'Generate audio for a video' },
     { value: 'minimax-speech-hd', name: 'MiniMax Speech 2.6 HD', endpoint: 'minimax-speech-2.6-hd', description: 'MiniMax Speech 2.6 HD' },
