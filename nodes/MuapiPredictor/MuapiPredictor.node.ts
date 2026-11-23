@@ -266,9 +266,9 @@ function buildPayload(
       }
       return p;
     }
-    if (['elevenlabs-v4', 'fish-s2-1-pro', 'lyria-3-pro', 'lyria-3', 'lyria-2', 'suno-speech'].includes(model)) {
+    if (['elevenlabs-v4', 'fish-s2-1-pro', 'lyria-3-pro', 'lyria-3', 'lyria-2', 'suno-speech', 'gemini-3-8-flash-tts', 'gemini-3-8-flash-lite-tts', 'gemini-3-1-flash-tts', 'gemini-2-5-pro-tts', 'elevenlabs-v4-turbo', 'elevenlabs-tts-turbo-2-5', 'elevenlabs-dialogue-v3', 'minimax-music-3.0', 'suno-voice-clone'].includes(model)) {
       const p: Record<string, unknown> = { prompt: get('audio_prompt') };
-      if (model === 'elevenlabs-v4') p.voice_id = get('audio_voice_eleven');
+      if (model === 'elevenlabs-v4' || model === 'elevenlabs-v4-turbo' || model === 'elevenlabs-tts-turbo-2-5') p.voice_id = get('audio_voice_eleven');
       if (model === 'fish-s2-1-pro') p.voice_id = get('audio_voice_fish');
       return p;
     }
@@ -345,8 +345,10 @@ const T2V_ASPECT_MODELS = [
   'ltx-2-pro-t2v', 'ltx-2-fast-t2v', 'ltx-2-19b-t2v', 'ltx-2.3-t2v', 'ltx-2.5-fast-t2v', 'ltx-2.5-pro-t2v',
   // Other
   'ovi-t2v', 'grok-t2v', 'grok-imagine-video-1-5-t2v', 'grok-imagine-video-1-5-lite-t2v',
-  'gemini-omni-flash-1-2-t2v',
-  'happy-horse-1080-t2v', 'happy-horse-720-t2v',
+  'gemini-omni-flash-1-2-t2v', 'gemini-omni-t2v', 'gemini-omni-flash-1-1-t2v', 'flux-3-t2v',
+  'wan3.0-t2v', 'wan3.0-prime-t2v', 'wan3.0-spicy-t2v', 'minimax-h3-t2v',
+  'happy-horse-1080-t2v', 'happy-horse-720-t2v', 'happy-horse-1-t2v',
+  'seedance-2.5-t2v-480p', 'seedance-2.5-t2v-1080p', 'seedance-2.5-t2v-4k',
 ];
 
 // I2V models that take image_url (single image) — most newer image-to-video models
@@ -354,7 +356,7 @@ const I2V_BASIC_MODELS = [
   // Veo
   'veo3-i2v', 'veo3-fast-i2v', 'veo3.1-i2v', 'veo3.1-fast-i2v',
   'veo3.1-ref', 'veo3.1-lite-i2v',
-  'gemini-omni-flash-1-2-i2v',
+  'gemini-omni-flash-1-2-i2v', 'gemini-omni-flash-1-1-i2v', 'wan3.0-prime-i2v', 'happy-horse-1-i2v',
   // Runway / Hunyuan / Midjourney / Leonardo / OVI / Grok
   'runway-i2v', 'runway-act-two-i2v',
   'midjourney-v7-i2v', 'hunyuan-i2v',
@@ -386,7 +388,7 @@ const I2V_BASIC_MODELS = [
 // I2V models that take images_list (array of URLs)
 const I2V_LIST_MODELS = [
   'veo4-i2v',
-  'gemini-omni-flash-1-2-ref',
+  'gemini-omni-flash-1-2-ref', 'gemini-omni-flash-1-1-ref', 'wan3.0-ref', 'happy-horse-1-ref',
   'sora-2-i2v', 'sora-2-pro-i2v', 'sora-2-std-i2v',
   'kling-v3-4k-i2v', 'kling-v3-omni-pro-i2v',
   'kling-v3-omni-std-i2v', 'kling-v3-omni-4k-i2v',
@@ -423,13 +425,19 @@ const KONTEXT_I2I_MODELS = [
   // Flux 2 Edit
   'flux-2-dev-edit', 'flux-2-pro-edit', 'flux-2-flex-edit',
   'flux-2-klein-4b-edit', 'flux-2-klein-9b-edit',
+  'flux-3-klein-edit', 'flux-3-i2i',
+  'gpt-image-2.6-flare-i2i', 'gpt-image-2.6-sunburst-i2i',
+  'gpt-image-2.5-flare-i2i', 'gpt-image-2.5-sunburst-i2i',
   // Seedream edits
   'seedream-edit-v4', 'seedream-edit-v4.5', 'seedream-5-edit',
   'seedream-5.5-edit', 'seedream-5.5-layer',
+  'seedream-5.0-flash-edit', 'seedream-5.0-flash-layerize',
+  'wan3.0-edit', 'face-expression-change',
   'minimax-h3-image-edit', 'minimax-h3-image-highspeed-edit',
   // Qwen edits
   'qwen-edit', 'qwen-edit-2511', 'qwen-edit-plus', 'qwen-edit-plus-lora',
   'qwen-2.0-edit', 'qwen-2.0-pro-edit',
+  'qwen3-i2i', 'qwen3-pro-i2i', 'qwen2-1-i2i',
   // Nano-banana edits
   'nano-banana-edit', 'nano-banana-effects',
   'nano-banana-2-edit', 'nano-banana-2-1-edit', 'nano-banana-pro-edit',
@@ -1334,7 +1342,7 @@ export class MuapiPredictor implements INodeType {
         default: '',
         required: true,
         description: 'Text description of the audio to generate (or the text to speak for text-to-speech models, or the music description for Lyria)',
-        displayOptions: showWhen('audio', ['mmaudio-t2a', 'mmaudio-v2v', 'elevenlabs-v4', 'fish-s2-1-pro', 'lyria-3-pro', 'lyria-3', 'lyria-2', 'suno-speech']),
+        displayOptions: showWhen('audio', ['mmaudio-t2a', 'mmaudio-v2v', 'elevenlabs-v4', 'fish-s2-1-pro', 'lyria-3-pro', 'lyria-3', 'lyria-2', 'suno-speech', 'gemini-3-8-flash-tts', 'gemini-3-8-flash-lite-tts', 'gemini-3-1-flash-tts', 'gemini-2-5-pro-tts', 'elevenlabs-v4-turbo', 'elevenlabs-tts-turbo-2-5', 'elevenlabs-dialogue-v3', 'minimax-music-3.0', 'suno-voice-clone']),
       },
       {
         displayName: 'Duration (seconds)',
