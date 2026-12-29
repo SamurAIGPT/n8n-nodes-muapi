@@ -117,6 +117,7 @@ function buildPayload(
         .filter(Boolean);
     } else {
       payload.image_url = get('i2v_image_url');
+      if (I2V_LAST_FRAME_MODELS.includes(model)) payload.last_image = get('i2v_last_image_url');
     }
     // Models that DON'T expose aspect_ratio + resolution + duration sliders together
     const excludedFromFull = [
@@ -375,6 +376,14 @@ const I2V_BASIC_MODELS = [
   // Vidu Q4 image-to-video (single image_url)
   'vidu-q4-i2v',
   'vidu-q4-spicy-i2v', 'vidu-q3-pro-spicy-i2v', 'vidu-q3-turbo-spicy-i2v',
+  // Vidu Q2/Q3 (image_url, plus last_image for first-last)
+  'vidu-q2-pro-i2v', 'vidu-q2-turbo-i2v', 'vidu-q3-pro-i2v', 'vidu-q3-turbo-i2v',
+  'vidu-q2-start-end', 'vidu-q3-flf', 'vidu-q3-pro-spicy-flf', 'vidu-q3-turbo-spicy-flf',
+];
+
+// I2V models that also need last_image
+const I2V_LAST_FRAME_MODELS = [
+  'vidu-q2-start-end', 'vidu-q3-flf', 'vidu-q3-pro-spicy-flf', 'vidu-q3-turbo-spicy-flf',
 ];
 
 // I2V models that take images_list (array of URLs)
@@ -390,9 +399,7 @@ const I2V_LIST_MODELS = [
   'pixverse-v4.5-i2v', 'pixverse-v5-i2v', 'pixverse-v5.5-i2v',
   'pixverse-v6-i2v', 'pixverse-v6-transition',
   // Vidu
-  'vidu-v2.0-i2v', 'vidu-q1-ref', 'vidu-q2-pro-i2v', 'vidu-q2-turbo-i2v',
-  'vidu-q2-ref', 'vidu-q2-start-end', 'vidu-q3-pro-i2v', 'vidu-q3-turbo-i2v',
-  'vidu-q3-flf', 'vidu-q4-ref',
+  'vidu-v2.0-i2v', 'vidu-q1-ref', 'vidu-q2-ref', 'vidu-q4-ref',
   'vidu-q4-spicy-ref',
   // Wan
   'wan2.1-i2v', 'wan2.1-ref', 'wan2.2-i2v', 'wan2.2-spicy-i2v',
@@ -801,6 +808,16 @@ export class MuapiPredictor implements INodeType {
         required: true,
         description: 'URL of the input image',
         displayOptions: showWhen('imageToVideo', I2V_BASIC_MODELS),
+      },
+
+      {
+        displayName: 'Last Frame Image URL',
+        name: 'i2v_last_image_url',
+        type: 'string',
+        default: '',
+        required: true,
+        description: 'URL of the last frame',
+        displayOptions: showWhen('imageToVideo', I2V_LAST_FRAME_MODELS),
       },
 
       // images_list for I2V models that accept multiple images

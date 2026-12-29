@@ -432,6 +432,8 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
     { value: 'vidu-q3-turbo-spicy-i2v', name: 'Vidu Q3 Turbo Spicy (I2V)', endpoint: 'vidu-q3-turbo-spicy-image-to-video', description: 'Vidu Q3 Turbo Spicy (I2V)' },
     { value: 'vidu-q4-spicy-i2v', name: 'Vidu Q4 Spicy (I2V)', endpoint: 'vidu-q4-spicy-image-to-video', description: 'Vidu Q4 Spicy (I2V)' },
     { value: 'vidu-q4-spicy-ref', name: 'Vidu Q4 Spicy Reference to Video', endpoint: 'vidu-q4-spicy-reference-to-video', description: 'Vidu Q4 Spicy Reference to Video' },
+    { value: 'vidu-q3-pro-spicy-flf', name: 'Vidu Q3 Pro Spicy First-Last Frames', endpoint: 'vidu-q3-pro-spicy-first-last-frames', description: 'Vidu Q3 Pro Spicy first-last frames' },
+    { value: 'vidu-q3-turbo-spicy-flf', name: 'Vidu Q3 Turbo Spicy First-Last Frames', endpoint: 'vidu-q3-turbo-spicy-first-last-frames', description: 'Vidu Q3 Turbo Spicy first-last frames' },
     { value: 'hunyuan-i2v', name: 'HunyuanVideo (I2V)', endpoint: 'hunyuan-image-to-video', description: 'HunyuanVideo I2V' },
     { value: 'runway-i2v', name: 'Runway (I2V)', endpoint: 'runway-image-to-video', description: 'Runway I2V' },
     { value: 'runway-act-two-i2v', name: 'Runway Act-Two', endpoint: 'runway-act-two-i2v', description: 'Runway Act-Two I2V' },
