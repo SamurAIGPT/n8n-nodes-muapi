@@ -337,6 +337,7 @@ const T2V_ASPECT_MODELS = [
   'pixverse-v4.5-t2v', 'pixverse-v5-t2v', 'pixverse-v5.5-t2v', 'pixverse-v6-t2v',
   'vidu-v2.0-t2v', 'vidu-q2-pro-t2v', 'vidu-q2-turbo-t2v',
   'vidu-q3-pro-t2v', 'vidu-q3-turbo-t2v',
+  'vidu-q3-pro-spicy-t2v', 'vidu-q3-turbo-spicy-t2v',
   // MiniMax / LTX
   'minimax-hailuo-02-std-t2v', 'minimax-hailuo-02-pro-t2v',
   'minimax-hailuo-2.3-pro-t2v', 'minimax-hailuo-2.3-std-t2v',
@@ -373,6 +374,7 @@ const I2V_BASIC_MODELS = [
   'infinitetalk-i2v', 'video-effects', 'wan-effects',
   // Vidu Q4 image-to-video (single image_url)
   'vidu-q4-i2v',
+  'vidu-q4-spicy-i2v', 'vidu-q3-pro-spicy-i2v', 'vidu-q3-turbo-spicy-i2v',
 ];
 
 // I2V models that take images_list (array of URLs)
@@ -391,6 +393,7 @@ const I2V_LIST_MODELS = [
   'vidu-v2.0-i2v', 'vidu-q1-ref', 'vidu-q2-pro-i2v', 'vidu-q2-turbo-i2v',
   'vidu-q2-ref', 'vidu-q2-start-end', 'vidu-q3-pro-i2v', 'vidu-q3-turbo-i2v',
   'vidu-q3-flf', 'vidu-q4-ref',
+  'vidu-q4-spicy-ref',
   // Wan
   'wan2.1-i2v', 'wan2.1-ref', 'wan2.2-i2v', 'wan2.2-spicy-i2v',
   'wan2.5-i2v', 'wan2.5-i2v-fast', 'wan2.6-i2v', 'wan2.7-i2v', 'wan2.7-ref',
